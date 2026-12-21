@@ -1,0 +1,24 @@
+services:
+  windows:
+    image: dockurr/windows
+    container_name: windows11
+    environment:
+      VERSION: "${VERSION:-11}"        # 11, 10, ltsc10, etc.
+      RAM_SIZE: "${RAM_SIZE:-6G}"      # Leave RAM for the codespace
+      CPU_CORES: "${CPU_CORES:-2}"     # Codespace has 4 cores by default
+      DISK_SIZE: "${DISK_SIZE:-32G}"
+      USERNAME: "${WIN_USER:-kali}"
+      PASSWORD: "${WIN_PASSWORD:-kali}"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8006:8006"                    # noVNC web console
+      - "3389:3389/tcp"                # RDP
+      - "3389:3389/udp"                # RDP (UDP)
+    volumes:
+      - ./windows:/storage             # VM disk (ignored by git)
+    restart: unless-stopped
+    stop_grace_period: 2m
