@@ -1,0 +1,19 @@
+{
+  "name": "kali-kde",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": { "version": "latest" }
+  },
+  "remoteUser": "kali",
+  "init": true,
+  "runArgs": ["--shm-size=1g"],
+  "forwardPorts": [6080, 5901, 3389, 2222],
+  "portsAttributes": {
+    "6080": { "label": "noVNC", "onAutoForward": "notify" },
+    "5901": { "label": "VNC" },
+    "3389": { "label": "RDP" },
+    "2222": { "label": "SSH" }
+  },
+  "postCreateCommand": "bash .devcontainer/post-install.sh",
+  "postStartCommand": "bash .devcontainer/start.sh"
+}
