@@ -5,6 +5,7 @@
   "containerUser": "root",
   "remoteUser": "root",
   "forwardPorts": [80, 443, 3000, 3389, 5900, 6080, 8000, 8006, 8080],
+  "forwardPorts": [80, 443, 3000, 3389, 5900, 6080, 8000, 8006, 8080],
   "otherPortsAttributes": { "onAutoForward": "silent" },
   "privileged": true,
   "mounts": ["source=dind-data,target=/var/lib/docker,type=volume"],
