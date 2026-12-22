@@ -26,4 +26,8 @@ if [ -e /dev/kvm ]; then
 else
   echo "KVM: missing on this host"
 fi
+# headroom proxy (restored OpenCode provider points at :8787)
+if [ -x /root/.local/bin/headroom ] && ! ss -ltn | grep -q ':8787 '; then
+  setsid nohup /root/.local/bin/headroom proxy --port 8787 >/var/log/headroom.log 2>&1 &
+fi
 docker info >/dev/null 2>&1 && echo "Docker: OK" || echo "Docker: FAIL (/var/log/dockerd.log)"

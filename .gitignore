@@ -1,2 +1,6 @@
 /windows/
 .DS_Store
+
+setup-opencode.sh
+
+.devcontainer.bak.*
