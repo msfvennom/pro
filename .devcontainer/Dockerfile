@@ -4,7 +4,7 @@ RUN apt-get update && apt-get full-upgrade -y && apt-get install -y --no-install
     docker.io docker-cli docker-buildx docker-compose iptables uidmap \
     qemu-system-x86 qemu-utils ovmf libvirt-daemon-system libvirt-clients virtinst dnsmasq-base \
     kali-linux-headless \
-    ca-certificates curl wget git gnupg sudo openssh-client \
+    ca-certificates curl wget git git-lfs gnupg sudo openssh-client \
     build-essential python3 python3-pip python3-venv pipx nodejs npm \
     vim nano tmux htop jq unzip zip xz-utils file \
     iproute2 iputils-ping net-tools dnsutils kmod procps lsof \
