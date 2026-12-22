@@ -1,41 +1,13 @@
 {
-    "name": "Kali Linux (root + sshd + Docker + QEMU/KVM)",
-    "build": {
-        "dockerfile": "Dockerfile"
-    },
-    "remoteUser": "root",
-    "containerUser": "root",
-    "features": {
-        "ghcr.io/devcontainers/features/sshd:1": {
-            "gatewayPorts": "yes"
-        },
-        "ghcr.io/devcontainers/features/docker-in-docker:2": {
-            "dockerDashComposeVersion": "v2"
-        }
-    },
-    "forwardPorts": [
-        2222,
-        8080,
-        8006,
-        3389
-    ],
-    "portsAttributes": {
-        "2222": {
-            "label": "SSH (root)",
-            "onAutoForward": "notify"
-        },
-        "8080": {
-            "label": "Apache HTTP",
-            "onAutoForward": "notify"
-        },
-        "8006": {
-            "label": "Windows VM (noVNC)",
-            "onAutoForward": "openBrowserOnce"
-        },
-        "3389": {
-            "label": "Windows VM (RDP)",
-            "onAutoForward": "ignore"
-        }
-    },
-    "postStartCommand": "if [ -n \"${ROOT_PASSWORD:-}\" ]; then echo \"root:${ROOT_PASSWORD}\" | chpasswd; fi; /etc/init.d/ssh start || true; service apache2 start || true"
+  "name": "kali-dind-kvm",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": { "ghcr.io/devcontainers/features/sshd:1": {} },
+  "containerUser": "root",
+  "remoteUser": "root",
+  "forwardPorts": [80, 443, 3000, 3389, 5900, 6080, 8000, 8006, 8080],
+  "otherPortsAttributes": { "onAutoForward": "silent" },
+  "privileged": true,
+  "mounts": ["source=dind-data,target=/var/lib/docker,type=volume"],
+  "postStartCommand": "/usr/local/bin/start-services",
+  "hostRequirements": { "cpus": 4 }
 }
